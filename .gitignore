@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+runs/
+cache/
+exported/*.onnx
+exported/*.tflite
+*.keras
+*.png
+.pytest_cache/
+.ruff_cache/

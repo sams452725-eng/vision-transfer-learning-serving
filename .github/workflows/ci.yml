@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install (serving + test deps only, no TF)
+        run: pip install -r requirements-serving.txt pytest httpx ruff
+      - name: Lint
+        run: ruff check .
+      - name: Test serving API
+        run: pytest -q tests/test_serving.py
+  docker:
+    runs-on: ubuntu-latest
+    needs: lint-test
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p exported && touch exported/.keep
+      - name: Build image
+        run: docker build -t vtl-serving:ci .

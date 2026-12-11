@@ -1,0 +1,15 @@
+data:
+  root: data/cat_dog        # data/cat_dog/{cat,dog}/*.jpg
+  image_size: 224
+  batch_size: 32
+  val_split: 0.2
+  use_class_weight: true
+train:
+  backbones: [vgg16, resnet50, mobilenetv3, efficientnetb0, convnext_tiny]
+  modes: [frozen, partial, full]
+  unfreeze_ratio: 0.3
+  epochs_head: 10
+  epochs_finetune: 10
+  lr_head: 0.001
+  lr_finetune: 0.00001
+  output_dir: runs/cat_dog

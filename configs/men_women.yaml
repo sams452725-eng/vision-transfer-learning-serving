@@ -1,0 +1,9 @@
+data:
+  root: data/men_women      # 클래스 불균형 데이터 → class_weight 적용 실험
+  image_size: 224
+  batch_size: 32
+  use_class_weight: true
+train:
+  backbones: [resnet50, efficientnetb0, convnext_tiny]
+  modes: [partial, full]
+  output_dir: runs/men_women
